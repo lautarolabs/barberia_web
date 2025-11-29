@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Alpha - Iniciar Sesión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <header class="login-header">
+            <i class="fas fa-cut"></i>
+            <h1>Barbería Alpha</h1>
+            <h2>Reserva tu Turno</h2>
+        </header>
+
+        <form id="loginForm" class="login-form">
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div class="input-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+            </div>
+
+            <div class="input-group">
+                <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                <input type="password" id="password" name="password" required placeholder="Ingresa tu contraseña">
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </button>
+        </form>
+
+        <footer class="login-footer">
+            <a href="#">¿Olvidaste tu contraseña?</a>
+            <span> | </span>
+            <a href="register.html">¿No tienes cuenta? Regístrate</a>
+        </footer>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

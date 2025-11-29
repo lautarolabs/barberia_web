@@ -1,0 +1,151 @@
+:root {
+    --color-dark-bg: #1A1A1A;     /* Fondo oscuro principal */
+    --color-card-bg: #2C2C2C;     /* Fondo de la tarjeta de login */
+    --color-accent: #DAA520;      /* Dorado para acentos (botón, iconos) */
+    --color-text-light: #E0E0E0;  /* Texto claro */
+    --color-error: #D32F2F;       /* Rojo para mensajes de error */
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--color-dark-bg);
+    color: var(--color-text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+.login-container {
+    background-color: var(--color-card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px; 
+    text-align: center;
+}
+
+/* Encabezado y Título */
+.login-header h1 {
+    font-size: 2.2rem;
+    color: var(--color-accent);
+    margin-bottom: 5px;
+}
+
+.login-header h2 {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+/* Iconografía */
+.login-header i {
+    font-size: 3rem;
+    color: var(--color-accent);
+    margin-bottom: 10px;
+}
+
+/* Formulario */
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background-color: #383838;
+    color: var(--color-text-light);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--color-accent);
+    outline: none;
+}
+
+/* Botón Principal (Uso de Color de Acento) */
+.btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-dark-bg);
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background-color: #ffc43d; 
+}
+
+.btn-primary:active {
+    transform: scale(0.99);
+}
+
+.btn-primary i {
+    margin-right: 8px;
+}
+
+/* Mensajes de Error (Manejo de Errores) */
+.error-message {
+    background-color: #4a2121; /* Fondo oscuro sutil para el error */
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Pie de Página */
+.login-footer {
+    margin-top: 25px;
+    font-size: 0.9rem;
+}
+
+.login-footer a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.login-footer a:hover {
+    color: var(--color-text-light);
+}
+
+/* Responsividad */
+@media (max-width: 450px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+}

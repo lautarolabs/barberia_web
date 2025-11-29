@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Alpha - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    <style>
+        /* Estilos base del Dashboard */
+        .dashboard-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            color: #f0f0f0;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #5a4b3d;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .dashboard-header h1 {
+            color: #CDBA7F;
+            font-size: 1.8em;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .user-info span {
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        .btn-logout {
+            background-color: #c62828;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-logout:hover {
+            background-color: #922020;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+        .sidebar, .widget {
+            background-color: #2a2a2a;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .sidebar {
+            height: fit-content;
+        }
+        .sidebar a {
+            display: block;
+            color: #f0f0f0;
+            padding: 10px 0;
+            text-decoration: none;
+            border-bottom: 1px solid #333;
+            transition: color 0.2s;
+        }
+        .sidebar a:hover {
+            color: #CDBA7F;
+        }
+        .widget h3 {
+            border-bottom: 1px dashed #5a4b3d;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: #CDBA7F;
+        }
+        
+        /* Estilos Comunes (Formularios y Tablas) */
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .input-group input, .input-group select {
+            width: 95%;
+            padding: 10px;
+            background-color: #1a1a1a;
+            border: 1px solid #5a4b3d;
+            color: white;
+            border-radius: 4px;
+        }
+        .btn-primary {
+            background-color: #CDBA7F;
+            color: #1a1a1a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background-color: #b2996d;
+        }
+
+        /* Estilos de Tablas (Reservas e Historial) */
+        #reservasTable, #historialTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+        #reservasTable th, #historialTable th, #reservasTable td, #historialTable td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        #reservasTable th, #historialTable th {
+            color: #CDBA7F;
+            background-color: #333;
+        }
+        
+        /* Estilos para los slots de disponibilidad */
+        .slots-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px;
+            background-color: #333;
+            border-radius: 4px;
+        }
+        .time-slot {
+            background-color: #5a4b3d; 
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .time-slot:hover {
+            background-color: #CDBA7F;
+            color: #1a1a1a;
+            transform: translateY(-1px);
+        }
+        .time-slot.selected {
+            background-color: #4CAF50;
+            color: white;
+            border: 2px solid white;
+        }
+        .time-slot.disabled {
+            background-color: #666;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><i class="fas fa-cut"></i> Panel de Control</h1>
+            <div class="user-info">
+                <span>Bienvenido, <span id="userName">Cliente</span></span>
+                <button id="logoutBtn" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>Navegación</h3>
+                <a href="#reservas-activas"><i class="fas fa-calendar-check"></i> Mis Reservas Activas</a>
+                <a href="#nueva-reserva"><i class="fas fa-calendar-plus"></i> Nueva Reserva</a>
+                <a href="#perfil"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                <a href="#historial-sesiones"><i class="fas fa-history"></i> Historial de Sesiones</a>
+                <a href="#cambiar-contrasena"><i class="fas fa-key"></i> Cambiar Contraseña</a>
+            </aside>
+
+            <main class="content-area">
+                
+                <div id="reservas-activas" class="widget">
+                    <h3><i class="fas fa-calendar-check"></i> Mis Reservas Activas</h3>
+                    <table id="reservasTable">
+                        <thead>
+                            <tr>
+                                <th>Barbero</th>
+                                <th>Servicio</th>
+                                <th>Fecha y Hora</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                    <p id="reservasMessage">Cargando tus reservas...</p>
+                </div>
+
+                <div id="nueva-reserva" class="widget" style="margin-top: 20px;">
+                    <h3><i class="fas fa-calendar-plus"></i> Nueva Reserva</h3>
+                    <form id="reservaForm">
+                        
+                        <div class="input-group">
+                            <label for="selectService">1. Seleccionar Servicio</label>
+                            <select id="selectService" required disabled>
+                                <option value="">Cargando servicios...</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="selectBarbero">2. Seleccionar Barbero</label>
+                            <select id="selectBarbero" required disabled>
+                                <option value="">Cargando barberos...</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="selectDate">3. Seleccionar Fecha</label>
+                            <input type="date" id="selectDate" required disabled>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>4. Seleccionar Hora (Disponibilidad)</label>
+                            <div id="disponibilidadSlots" class="slots-container">
+                                <p>Seleccione barbero y fecha para ver los horarios disponibles.</p>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="selectedTimeSlot" required>
+
+                        <div id="reservaMessage" style="margin-top: 15px;"></div>
+
+                        <button type="submit" class="btn-primary" id="confirmReservaBtn" disabled>
+                            <i class="fas fa-check-circle"></i> Confirmar Reserva
+                        </button>
+                    </form>
+                </div>
+
+
+                <div id="perfil" class="widget" style="margin-top: 20px;">
+                    <h3>Detalles de la Cuenta</h3>
+                    <p>Email: <span id="userEmail"></span></p>
+                    <p>Rol: <span id="userRole"></span></p>
+                    <button class="btn-primary">Editar Perfil</button>
+                </div>
+
+                <div id="historial-sesiones" class="widget" style="margin-top: 20px;">
+                    <h3><i class="fas fa-history"></i> Historial de Sesiones</h3>
+                    <table id="historialTable">
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>IP (Ubicación)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                    <p id="historialMessage"></p>
+                </div>
+
+                <div id="cambiar-contrasena" class="widget" style="margin-top: 20px;">
+                    <h3><i class="fas fa-key"></i> Cambiar Contraseña</h3>
+                    <form id="changePasswordForm">
+                        <div class="input-group">
+                            <label for="currentPassword">Contraseña Actual</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="newPassword">Nueva Contraseña</label>
+                            <input type="password" id="newPassword" required placeholder="Mínimo 8 caracteres, complejo">
+                        </div>
+                        <div class="input-group">
+                            <label for="confirmNewPassword">Confirmar Nueva Contraseña</label>
+                            <input type="password" id="confirmNewPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Guardar Nueva Contraseña</button>
+                        <div id="passwordMessage" style="margin-top: 10px;"></div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

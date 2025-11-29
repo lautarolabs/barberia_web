@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Alpha - Registrarse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css"> </head>
+<body>
+    <div class="login-container">
+        <header class="login-header">
+            <i class="fas fa-cut"></i>
+            <h1>Barbería Alpha</h1>
+            <h2>Crear Nueva Cuenta</h2>
+        </header>
+
+        <form id="registerForm" class="login-form">
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div class="input-group">
+                <label for="nombre"><i class="fas fa-user"></i> Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre y apellido">
+            </div>
+
+            <div class="input-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+            </div>
+
+            <div class="input-group">
+                <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                <input type="password" id="password" name="password" required placeholder="Mínimo 8 caracteres">
+                <p class="password-hint">Debe incluir Mayúscula, minúscula, número y símbolo.</p>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword"><i class="fas fa-lock"></i> Confirmar Contraseña</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Repite la contraseña">
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <i class="fas fa-user-plus"></i> Registrarse
+            </button>
+        </form>
+
+        <footer class="login-footer">
+            <a href="index.html">¿Ya tienes cuenta? Inicia Sesión</a>
+        </footer>
+    </div>
+
+    <script src="js/register.js"></script>
+</body>
+</html>
